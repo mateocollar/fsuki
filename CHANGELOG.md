@@ -17,5 +17,3 @@
 - No requiere `init`/`cleanup` (a diferencia de sukets, no hay estado global de SO que inicializar).
 - Convención de rutas con separador `/` en ambas plataformas.
 
-### Limitaciones conocidas
-- El codegen de Itsuki 5.5.0 allocatea `char[N]` como `4·N` bytes de stack y no emite *stack probing*: frames de más de 4 KB pueden segfaultear en Windows. Los ejemplos y el test de fsuki se mantienen por debajo de ese límite mientras se corrige upstream.

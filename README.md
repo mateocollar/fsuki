@@ -17,7 +17,7 @@ Librería de sistema de archivos simple y multiplataforma para [itsuki-lang](htt
 **fsuki** es una librería de sistema de archivos para **itsuki-lang** que abstrae las diferencias entre Windows y Linux (POSIX) bajo una API única. Cubre lo que `fundamental.huki` no trae: creación de directorios anidados, listado de carpetas, copia de archivos, renombrado y utilidades de rutas (`join`, `basename`, `dirname`, `ext`).
 
 > **Estado:** fase experimental. La API puede cambiar sin previo aviso.
-> **Compatibilidad:** Itsuki 5.5.0 o superior, arquitecturas x86_32 y x86_64.
+> **Compatibilidad:** Itsuki 6 o superior, arquitecturas x86_32 y x86_64.
 > **Convención de rutas:** separador `/` en ambas plataformas (Windows lo acepta en todas sus APIs).
 
 ---
@@ -59,7 +59,7 @@ Copiá `fsuki.huki` y `fsuki.c` en tu proyecto. No requiere librerías externas 
 #include <fundamental.huki>
 #include <fsuki.huki>
 
-fn main() -> int {
+func main() -> int {
     // Crear una estructura anidada de una
     if (fs_mkdirs("datos/configs/perfil") != 0) {
         return 1;
@@ -144,12 +144,6 @@ itsuki run main.suki
 | `fs_basename(path, out, len)` | `"a/b.txt"` → `"b.txt"`. |
 | `fs_dirname(path, out, len)` | `"a/b.txt"` → `"a"` (o `"."` sin separador). |
 | `fs_ext(path, out, len)` | `"datos.tar.gz"` → `"gz"` (sin punto). 1 si había, 0 si no. |
-
----
-
-## Limitaciones conocidas
-
-- **Frames de stack en Itsuki 5.5.0:** el codegen de Itsuki allocatea `char[N]` como `4·N` bytes de stack y no emite *stack probing*, así que una función con más de ~1000 caracteres totales de arrays locales genera un frame mayor a 4 KB que puede segfaultear en Windows (saltea la *guard page*). Reutilizá buffers y mantenélos chicos hasta que se corrija [upstream](https://github.com/Apolo1061/itsuki-lang/issues). El test de fsuki está escrito respetando este límite.
 
 ---
 
