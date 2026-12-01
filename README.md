@@ -6,7 +6,7 @@ Librería de sistema de archivos simple y multiplataforma para [itsuki-lang](htt
 ![Estado](https://img.shields.io/badge/estado-experimental-orange)
 ![Plataformas](https://img.shields.io/badge/plataformas-Windows%20%7C%20Linux-lightgrey)
 ![Arquitectura](https://img.shields.io/badge/arquitectura-x86__32%20%7C%20x86__64-brightgreen)
-![Itsuki](https://img.shields.io/badge/itsuki-5.5.0%2B-9cf)
+![Itsuki](https://img.shields.io/badge/itsuki-6.0.0%2B-9cf)
 ![Licencia](https://img.shields.io/badge/licencia-MIT-green)
 [![Discord](https://img.shields.io/badge/Discord-Unirse-7289DA?logo=discord&logoColor=white)](https://discord.gg/K6SEpB7Pf5)
 
